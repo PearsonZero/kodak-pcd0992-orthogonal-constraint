@@ -76,7 +76,7 @@ where **eᵢ** is the *i*-th KLT eigenvector and **bᵢ** is the *i*-th BT.601 r
 
 ```
 ├── README.md
-└── PDF_baetzel_2026_orthogonal_constraint.pdf
+└── baetzel_2026_orthogonal_constraint.pdf
 ```
 
 ## Series
