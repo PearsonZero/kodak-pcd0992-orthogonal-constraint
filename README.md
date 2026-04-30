@@ -83,7 +83,7 @@ where **eᵢ** is the *i*-th KLT eigenvector and **bᵢ** is the *i*-th BT.601 r
 
 1. **[Statistical Characterization](...)** — Per-image KLT eigendecomposition of PCD0992
 2. **[BT.601 Decorrelation Gap](...)** — BT.601 achieves 31.5%–82.3% of KLT optimum
-3. **[The Geometry of Misalignment](https://github.com/PearsonZero/kodak-pcd0992-geometry-of-misalignment)** — Three-axis angular misalignment model (R² = 0.578)
+3. **[The Geometry of Misalignment](https://github.com/PearsonZero/kodak-pcd0992-geometry-of-misalignment)** — Three-axis angular misalignment model (R² = 0.576)
    - ↳ **Technical Note: The Orthogonal Constraint** *(this repo)* — θ₂ and θ₃ co-vary at r = 0.999
 
 ## Citation
