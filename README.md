@@ -81,11 +81,10 @@ where **eᵢ** is the *i*-th KLT eigenvector and **bᵢ** is the *i*-th BT.601 r
 
 ## Series
 
-This is a technical note in the series on per-image decorrelation analysis of the Kodak Lossless True Color Image Suite:
-
-1. **[Statistical Characterization](https://github.com/PearsonZero/kodak-pcd0992-statistical-characterization)** — Per-image PCA eigendecomposition of PCD0992
-2. **[BT.601 Decorrelation Gap](https://github.com/PearsonZero/kodak-pcd0992-bt601-decorrelation-gap)** — Per-image BT.601 efficiency measured against KLT ceiling
-3. **The Orthogonal Constraint** *(this repo)* — Geometric constraint on chrominance axis misalignment
+1. **[Statistical Characterization](...)** — Per-image KLT eigendecomposition of PCD0992
+2. **[BT.601 Decorrelation Gap](...)** — BT.601 achieves 31.5%–82.3% of KLT optimum
+3. **[The Geometry of Misalignment](https://github.com/PearsonZero/kodak-pcd0992-geometry-of-misalignment)** — Three-axis angular misalignment model (R² = 0.578)
+   - ↳ **Technical Note: The Orthogonal Constraint** *(this repo)* — θ₂ and θ₃ co-vary at r = 0.999
 
 ## Citation
 
