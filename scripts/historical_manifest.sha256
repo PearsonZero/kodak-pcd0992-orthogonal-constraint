@@ -1,0 +1,7 @@
+# Historical files of PearsonZero/kodak-pcd0992-orthogonal-constraint
+# commit: 4bb8bb9162756080f8b9a36a2a205d51611108e3
+# columns: SHA-256, Git blob SHA-1, check, path
+# check 'unchanged': the working-tree file must match exactly
+# check 'revised': the file was corrected; its historical version is verified against the Git object when available
+7588e665bc746006a79ed614277b70b9159e348900918eaaf742b51faa3601b8  0cde3dca91e2a4f3bf5986d66901c14687889599  unchanged  baetzel_2026_orthogonal_constraint.pdf
+86dd2a49259f7a7cf86a874668c3fce33bf0ee2962be2c9ac06ede763682421f  8ce19ed9d2f45424a019897ea4ac32b45eb1e6b2  revised  README.md
