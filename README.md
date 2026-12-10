@@ -5,7 +5,7 @@
 
 Jasmine Baetzel, 2026
 
-> **Research status (December 2026).** This README is the text of record for the technical note. It has been corrected; the archived version remains in Git history (commit `4bb8bb9`) and in the archival record (DOI 10.5281/zenodo.20148282). The file `baetzel_2026_orthogonal_constraint.pdf` is preserved unchanged. It is the April 29, 2026 pre-release draft of *The Geometry of Misalignment* (Paper III), superseded by the published Paper III manuscript, and is not a manuscript of this note. Corrections, the precision conventions and the geometric derivations are documented in [CORRECTIONS.md](CORRECTIONS.md). Every number below can be checked with `python3 scripts/verify_records.py`.
+> **Research status (December 2026).** This README is the text of record for the technical note. It has been corrected; the archived version remains in Git history (commit `4bb8bb9`), and the DOI 10.5281/zenodo.20148282 is retained. The file `baetzel_2026_orthogonal_constraint.pdf` is preserved unchanged. It is the April 29, 2026 pre-release draft of *The Geometry of Misalignment* (Paper III), superseded by the published Paper III manuscript, and is not a manuscript of this note. Corrections, the precision conventions and the geometric derivations are documented in [CORRECTIONS.md](CORRECTIONS.md). The scope of the verification is described under [Verification](#verification).
 
 ---
 
@@ -15,7 +15,7 @@ This technical note examines the relationship between the PC2↔Cb and PC3↔Cr 
 
 The two angles have a Pearson correlation of 0.999335 and follow the empirical regression θ₃ = 1.003984 θ₂ − 2.372236 (R² = 0.998671), calculated from the archived two-decimal angle measurements of Paper III. θ₂ exceeds θ₃ in all 24 photographs, with a mean difference of 2.186° and a sample standard deviation of 0.577°.
 
-Within this corpus the two angles are therefore severely collinear as predictors (pairwise VIF 752.5). The geometry identifies when such a relationship is exact: if the first principal axis lies on the normal of the plane spanned by the Cb and Cr reference directions, the two angles differ by a constant δ = 1.913438° on each branch of the in-plane rotation. In the Kodak records the first principal axis lies close to that normal. Orthonormality alone does not impose the relationship.
+Within this corpus the two angles are therefore severely collinear as predictors (pairwise VIF 752.5). The geometry identifies a configuration in which such a relationship is exact: if the first principal axis lies on the normal of the plane spanned by the Cb and Cr reference directions, the two angles differ by a constant δ = 1.913438° on each branch of the in-plane rotation. In the Kodak records the first principal axis lies close to that normal. Orthonormality alone does not impose the relationship.
 
 ## Key Findings
 
@@ -48,7 +48,7 @@ Because θ₂ and θ₃ are severely collinear in this corpus, the individual co
 
 ## The Geometric Argument
 
-The KLT principal axes of an image form an orthonormal basis. The fixed reference directions are the normalized rows of the full-range JPEG/JFIF matrix derived from BT.601. They are not mutually orthogonal: Cb and Cr are 88.09° apart, and Y lies at 116.81° and 103.90° to the Cb and Cr rows. Angles are acute and sign-invariant, θ = arccos(|e · b|) for unit vectors e and b, and principal axes are paired with reference rows in eigenvalue order.
+The KLT principal axes of an image form an orthonormal basis. The fixed reference directions are the normalized rows of the full-range JPEG/JFIF matrix derived from BT.601. They are not mutually orthogonal. Between the directed rows the angles are 116.81° (Y–Cb), 103.90° (Y–Cr) and 88.09° (Cb–Cr); as sign-invariant acute axis angles they are 63.19°, 76.10° and 88.09°. The misalignment angles are acute axis angles, θ = arccos(|e · b|) for unit vectors e and b, and principal axes are paired with reference rows in eigenvalue order.
 
 **Restricted case.** Let n be the unit normal of the plane spanned by the Cb and Cr rows; n lies 30.28° from Y. If the first principal axis lies on n, the second and third principal axes rotate within the Cb–Cr plane, which leaves one rotational degree of freedom, the signed in-plane angle φ. With δ = 1.913438° (90° minus the Cb–Cr angle):
 
@@ -86,7 +86,11 @@ where **eᵢ** is the *i*-th KLT eigenvector and **bᵢ** is the *i*-th referenc
 python3 scripts/verify_records.py
 ```
 
-The verifier uses only the Python standard library and runs offline. It checks the integrity and provenance of the 24 Paper III records stored in `upstream/paper3-19ab5ea/`, recomputes every statistic above from the archived angles at fixed precision, derives the reference geometry from the coefficients, checks the historical files and compares the documentation with the computed values. Two optional, hash-checked comparisons reconstruct the unrounded angles and the Kodak placement from Paper II (`--paper2-dir`) and the four-decimal convention from Paper I (`--paper1-dir`). Reports are written to a new folder under `verification_output/`. The failure-case tests run with `python3 scripts/test_verify_records.py`.
+The verifier uses only the Python standard library.
+
+- **Core (offline):** the integrity and provenance of the 24 Paper III records stored in `upstream/paper3-19ab5ea/`; the canonical statistics computed from the archived angles at fixed precision; the reference geometry derived from the coefficients; the historical files; and the documentation values that depend on these.
+- **Optional comparisons (hash-checked inputs):** the results derived from eigenvectors, namely the unrounded angles, the draft R² on unrounded angles and the Kodak placement relative to the Cb–Cr normal from Paper II (`--paper2-dir`), and the four-decimal convention from Paper I (`--paper1-dir`). Without these inputs the dependent values are reported as not checked.
+- **Not recomputed here:** the Paper III regression results cited in Finding 3 (R² 0.576, 0.546 and 0.29–0.30; leave-one-out RMSE) rely on Paper III's verifier. Reports are written to a new folder under `verification_output/`. The failure-case tests run with `python3 scripts/test_verify_records.py`.
 
 ## Repository Contents
 

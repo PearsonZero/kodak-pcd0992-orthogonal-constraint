@@ -586,7 +586,7 @@ def check_docs(readme, corrections, s, g, opt, rep):
 
     def cell_ok(tag, where, cell, expected):
         got = tokens(cell)
-        rep.result(tag, got[:len(expected)] == expected and len(got) >= len(expected),
+        rep.result(tag, got == expected,
                    f"{where}: {cell!r}, expected {expected}")
 
     # CORRECTIONS.md: precision-convention table.
@@ -695,7 +695,10 @@ def check_docs(readme, corrections, s, g, opt, rep):
                     cell_ok("docs", f"README.md {lab} column {c}", by[lab][c], [fmt(s[k], 2)])
             else:
                 rep.fail("docs", f"README.md descriptive row {lab!r} missing")
-    for text in (f"δ = {fmt(g['delta'], 6)}°", f"{fmt(s['vif'], 1)}"):
+    acute_rows = [fmt(180 - g["yb"], 2), fmt(180 - g["yr"], 2), fmt(g["cbcr"], 2)]
+    for text in (f"δ = {fmt(g['delta'], 6)}°", f"{fmt(s['vif'], 1)}",
+                 f"{fmt(g['yb'], 2)}° (Y–Cb), {fmt(g['yr'], 2)}° (Y–Cr) and {fmt(g['cbcr'], 2)}° (Cb–Cr)",
+                 f"acute axis angles they are {acute_rows[0]}°, {acute_rows[1]}° and {acute_rows[2]}°"):
         rep.result("docs", text in readme, f"README.md does not contain {text!r}")
     if opt.get("placement") is not None:
         pl = opt["placement"]

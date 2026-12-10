@@ -1,13 +1,13 @@
 # Corrections — The Orthogonal Constraint (Technical Note, Paper III-N)
 
-This document corrects and clarifies the historical Orthogonal Constraint repository. The archived version remains available in Git history (commit `4bb8bb9`) and through its archival record (DOI 10.5281/zenodo.20148282). The file `baetzel_2026_orthogonal_constraint.pdf` and its name are unchanged. The README is the note's text of record and has been corrected in place; its historical version is recorded by SHA-256 and Git blob ID in `scripts/historical_manifest.sha256`. No archived measurement changes.
+This document corrects and clarifies the historical Orthogonal Constraint repository. The archived version remains available in Git history (commit `4bb8bb9`), and the DOI 10.5281/zenodo.20148282 is retained; the contents of its archival record have not been re-examined in this correction. The file `baetzel_2026_orthogonal_constraint.pdf` and its name are unchanged. The README is the note's text of record and has been corrected in place; its historical version is recorded by SHA-256 and Git blob ID in `scripts/historical_manifest.sha256`. No archived measurement changes.
 
 ## 1. Principal findings
 
 - **The empirical relationship reproduces.** From the 24 archived Paper III angle pairs: θ₃ = 1.003984 θ₂ − 2.372236, r = 0.9993354, R² = 0.998671, θ₂ > θ₃ in 24 of 24 images. The published equation (θ₃ = 1.004 × θ₂ − 2.372) reproduces at its published precision.
 - **The archived PDF is not the note.** It is the April 29 pre-release draft of Paper III (§2).
 - **Four descriptive values are not reproducible.** The published means and standard deviations of θ₂ and θ₃ are reproduced by no available convention and are inconsistent with the published regression (§4).
-- **The geometric argument holds only in a restricted case.** With the first principal axis on the normal of the Cb–Cr reference plane, θ₂ and θ₃ differ by a constant δ = 1.913438° on each branch. In general they are not constrained to one parameter, and the near-unit slope and the ordering are empirical properties of the corpus (§5).
+- **The geometric argument holds in a restricted case.** With the first principal axis on the normal of the Cb–Cr reference plane, θ₂ and θ₃ differ by a constant δ = 1.913438° on each branch. In general they are not constrained to one parameter, and the near-unit slope and the ordering are empirical properties of the corpus (§5).
 - **Both chrominance angles carry information.** The recommendation to discard one chrominance predictor is not supported by Paper III's regressions (erratum 6).
 
 ## 2. The archived PDF
@@ -24,7 +24,7 @@ This document corrects and clarifies the historical Orthogonal Constraint reposi
 | 4 | Finding 2, table | Means 47.03° / 44.84°; SDs 15.49° / 15.46° | 46.79° / 44.60°; 15.65° / 15.73°. The published values are not reproducible (§4) |
 | 5 | Finding 2, heading and text | "A BT.601 property, not an image property"; a "constant directional bias" that does not scale with magnitude (r = −0.108) | In the restricted case the magnitude δ is set by the reference coefficients; the branch and the departures from δ depend on the image. The difference ranges from 1.64° to 4.03° (SD 0.58°). r = −0.108 (p = 0.61) does not establish independence or a constant offset |
 | 6 | Finding 3 | Retaining θ₂ and θ₃ is "theoretically incorrect"; θ₁ with one chrominance angle is "the correct predictor set"; opposing coefficients are "a multicollinearity artifact, not a real signal" | Paper III (errata 6–7): θ₁ with θ₂, θ₃ or their mean gives R² = 0.29–0.30, against 0.576 for all three angles; θ₂ and θ₃ without θ₁ give 0.546. Collinearity (pairwise VIF 752.5) prevents separate interpretation of the two coefficients; it does not show that their contrast is uninformative. These are in-sample fits, not validated predictions |
-| 7 | The Geometric Argument | BT.601's chrominance pair is "approximately orthonormal"; the constraint is "dataset-independent … a property of orthonormal bases in ℝ³ generally" | The reference rows are not orthonormal (Cb–Cr 88.09°; Y–Cb 116.81°, Y–Cr 103.90°). The one-parameter reduction holds only when the first principal axis lies on the Cb–Cr normal (§5) |
+| 7 | The Geometric Argument | BT.601's chrominance pair is "approximately orthonormal"; the constraint is "dataset-independent … a property of orthonormal bases in ℝ³ generally" | The reference rows are not orthonormal (directed-row angles Cb–Cr 88.09°, Y–Cb 116.81°, Y–Cr 103.90°). Fixing the first principal axis on the Cb–Cr normal gives the restricted one-parameter configuration (§5). This is a sufficient condition; it is not established that no other configuration gives such a reduction |
 | 8 | Data Sources | Per-image eigenvectors from Paper I | The published values reproduce from Paper III's archived angles, which were computed from Paper II's six-decimal eigenvectors. Paper I's four-decimal eigenvectors give an intercept of −2.369 (§4) |
 | 9 | Series | Links to Papers I and II replaced by placeholders `(...)` in commit `f05bdfc` | Links restored |
 
@@ -120,7 +120,7 @@ Content shared with the published manuscript is covered by Paper III's [CORRECTI
 
 ## 7. Verification
 
-`scripts/verify_records.py` uses only the Python standard library.
+`scripts/verify_records.py` uses only the Python standard library. The core run verifies the canonical statistics and the reference geometry. The optional comparisons verify the additional results derived from eigenvectors. The Paper III regression results cited in erratum 6 and §8 rely on Paper III's verifier and are not recomputed here.
 
 **Core checks (offline):**
 - The 24 Paper III records in `upstream/paper3-19ab5ea/` match the SHA-256 and Git blob IDs in `upstream/paper3-19ab5ea.sha256`, whose header names the source repository, commit `19ab5ea` and path. The records are unchanged between Paper III commits `c4f259c` and `19ab5ea`.

@@ -112,6 +112,9 @@ CASES = [
     # Documentation
     ("README table value", edit_text("README.md", "| Mean | 46.79° |", "| Mean | 47.03° |"), "[docs]"),
     ("README regression statement", edit_text("README.md", "θ₃ = 1.003984 θ₂ − 2.372236 (r", "θ₃ = 1.003941 θ₂ − 2.372236 (r"), "[docs]"),
+    ("README cell with an extra number", edit_text("README.md", "| Mean | 46.79° |", "| Mean | 46.79° (47.03°) |"), "[docs]"),
+    ("CORRECTIONS cell with an extra number", edit_text("CORRECTIONS.md", "| Slope | 1.003984 |", "| Slope | 1.003984 (1.004) |"), "[docs]"),
+    ("README acute axis angles", edit_text("README.md", "they are 63.19°, 76.10°", "they are 63.19°, 76.01°"), "[docs]"),
     ("README row missing", edit_text("README.md", "| Maximum | 79.75° | 76.95° | 4.03° |\n", ""), "[docs]"),
     ("README p-value", edit_text("README.md", "(r = −0.108, p = 0.61)", "(r = −0.108, p = 0.16)"), "[docs]"),
     ("CORRECTIONS slope at reduced precision", edit_text("CORRECTIONS.md", "| Slope | 1.003984 |", "| Slope | 1.00398 |"), "[docs]"),
